@@ -1,0 +1,38 @@
+.reader-page{padding:clamp(38px,7vw,112px) 0 clamp(68px,10vw,136px)}
+.reader-article{width:min(100% - 48px,740px);margin-inline:auto}
+.reader-head{padding-bottom:clamp(24px,5vw,48px);border-bottom:1px solid var(--line)}
+.reader-back{color:var(--rose);margin-bottom:25px;display:inline-flex;font-size:16px;line-height:1.5}
+.reader-head .eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:12px}
+.reader-page h1{font:400 clamp(36px,5.5vw,66px)/1.09 var(--serif);letter-spacing:-.028em;text-wrap:balance;color:var(--ink);margin:0}
+.reader-byline{color:var(--muted);margin:22px 0 0;font-size:15px;line-height:1.55}
+.reader-body{padding-top:clamp(25px,4vw,42px);font-size:clamp(17px,2vw,19px);line-height:1.78;color:var(--ink)}
+.reader-body p{margin:0 0 1.15em}
+.reader-body p:last-child{margin-bottom:0}
+.reader-body h2{font:400 clamp(27px,3.4vw,39px)/1.18 var(--serif);letter-spacing:-.018em;margin:1.35em 0 .55em;color:var(--plum);text-wrap:balance}
+.useful-section{display:grid;grid-template-columns:minmax(165px,.65fr) minmax(0,1.35fr);gap:clamp(18px,6vw,90px);align-items:start;border-top:1px solid var(--line);padding-block:clamp(38px,6vw,72px)}
+.useful-heading h2{font-size:clamp(39px,5vw,58px)}
+.useful-entry{background:#e7eaf0;border:1px solid var(--line);border-radius:8px;padding:clamp(21px,4vw,36px)}
+.useful-entry .eyebrow{margin-bottom:10px;font-size:12px}
+.useful-entry h3{font:400 clamp(25px,3vw,38px)/1.18 var(--serif);color:var(--plum);margin:0 0 12px}
+.useful-entry h3 a{text-decoration:none;color:inherit}
+.useful-entry h3 a:hover{text-decoration:underline;text-underline-offset:5px}
+.useful-entry>p:not(.eyebrow){font-size:17px;line-height:1.55;color:var(--muted);margin:0 0 16px}
+.useful-entry .text-link{font-size:16px}
+@media(max-width:680px){.useful-section{grid-template-columns:1fr}.reader-article{width:min(100% - 40px,740px)}.reader-page h1{text-wrap:pretty}}
+.reader-body .reader-highlight{color:#773b51;font-weight:700}
+
+/* Practical card at the end of the article */
+.reader-phrase-card{margin-top:clamp(36px,7vw,64px);padding:clamp(18px,4vw,36px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,4vw,32px);align-items:start;border:1px solid #d8c1cd;border-top:4px solid #8b5068;border-radius:16px;background:linear-gradient(145deg,#fbf7fa,#f1e8ee);color:var(--ink);scroll-margin-top:6rem}
+.reader-phrase-card .eyebrow{display:inline-block;margin:0 0 12px;padding:5px 10px;background:#f0e1e9;border-radius:5px;color:#773b51;font-size:.8125rem;letter-spacing:.055em}
+.reader-phrase-card h2{margin:0 0 12px;font:400 clamp(26px,4vw,39px)/1.16 var(--serif);color:var(--plum);text-wrap:balance}
+.reader-phrase-card p{margin:0;font-size:1rem;line-height:1.55}
+.reader-phrase-list{display:grid;gap:8px;margin:16px 0;padding:0;list-style:none}
+.reader-phrase-list li{padding:10px 12px;background:#fffafd;border:1px solid #e7d7e0;border-left:3px solid #b47a94;border-radius:7px}
+.reader-phrase-list strong{display:block;font-size:.875rem;color:#773b51;margin-bottom:4px}
+.reader-phrase-card .reader-phrase-note{color:#773b51}
+.reader-phrase-asset{width:100%;max-width:20rem;margin-inline:auto}
+.reader-phrase-asset img{display:block;width:100%;height:auto;border:1px solid #dcc7d3;border-radius:9px}
+.reader-phrase-download{display:flex;justify-content:center;align-items:center;min-height:44px;padding:8px 14px;margin-top:10px;border-radius:8px;background:#773b51;color:#fff;text-align:center;text-decoration:none;font-size:1rem;font-weight:600}
+.reader-phrase-download:hover{background:#633043;color:#fff}
+.reader-phrase-download:focus-visible{outline:2px solid #773b51;outline-offset:3px}
+@media(max-width:620px){.reader-phrase-card{grid-template-columns:minmax(0,1fr)}}
