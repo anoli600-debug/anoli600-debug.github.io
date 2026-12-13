@@ -75,11 +75,10 @@
   }
   // No draft text, chosen topic, full URL, referrer URL or personal data is submitted.
   function track(link,channel) {
-    const payload = JSON.stringify({id:uuid(),channel,placement:placement(link),source:context.source,medium:context.medium,landing:context.landing,contactRef:context.contactRef});
-    const blob = new Blob([payload], {type:'application/json'});
-    if (navigator.sendBeacon?.('/api/contact-event',blob)) return;
-    fetch('/api/contact-event',{method:'POST',body:payload,headers:{'Content-Type':'application/json'},credentials:'same-origin',keepalive:true}).catch(()=>{});
+    // Clicks go to the «Воронка» counter (analytics.js): only the channel name, no text or personal data.
+    if (typeof window.mzhTrack === 'function') window.mzhTrack('c_'+channel);
   }
+
   function onContact(event) {
     if (event.type==='auxclick' && event.button!==1) return;
     const link=event.target.closest?.('a[href]'); if (!link) return;
