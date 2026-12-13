@@ -1,2 +1,4 @@
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://psycholog-ilona-abdukarimova.com.ua/sitemap.xml
