@@ -1,0 +1,12 @@
+/* Topic pages: lists, FAQ and booking button */
+.reader-body ul{margin:0 0 1.15em;padding-left:1.2em}
+.reader-body li{margin:0 0 .45em}
+.reader-body li::marker{color:#b47a94}
+.topic-faq{margin-top:clamp(36px,7vw,64px);padding-top:clamp(24px,4vw,40px);border-top:1px solid var(--line)}
+.topic-faq h2{font:400 clamp(27px,3.4vw,39px)/1.18 var(--serif);color:var(--plum);margin:0 0 18px}
+.topic-faq-item{border:1px solid #e7d7e0;border-radius:8px;background:#fffafd;margin:0 0 10px;padding:0 16px}
+.topic-faq-item summary{cursor:pointer;padding:14px 0;font-size:17px;font-weight:600;color:var(--ink);line-height:1.45}
+.topic-faq-item summary:focus-visible{outline:2px solid #773b51;outline-offset:3px}
+.topic-faq-item p{margin:0 0 14px;font-size:17px;line-height:1.6;color:var(--ink)}
+.topic-cta{margin-top:clamp(32px,6vw,56px);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.topic-cta-note{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
