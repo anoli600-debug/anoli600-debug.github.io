@@ -108,10 +108,10 @@ h2 i{color:var(--gold)}.dark h2 i{color:var(--sand)}
 /* hero */
 .hero{position:relative;height:844px;background:var(--navy);color:var(--ivory)}
 .hero .hd{display:flex;justify-content:space-between;align-items:center;padding:22px 24px 0;position:relative;z-index:2}
-.ph{position:absolute;top:62px;left:0;right:0;height:520px;overflow:hidden}
+.ph{position:absolute;top:104px;left:0;right:0;height:520px;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0%}
 .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1C2636 0%,rgba(28,38,54,.55) 5%,rgba(28,38,54,0) 13%,rgba(28,38,54,0) 52%,#1C2636 98%)}
-.txt{position:absolute;left:24px;right:24px;top:478px}
+.txt{position:absolute;left:24px;right:24px;top:520px}
 .hero h1{font-family:Play;font-weight:400;font-size:42px;line-height:1.04;margin-top:10px}
 .role{font-size:14px;color:var(--soft);margin-top:12px;line-height:1.5}
 .hero .pill{margin-top:22px}
@@ -181,7 +181,7 @@ footer b{display:block;font-family:Play;font-weight:400;font-size:18px;color:var
 
 body{background:#E9EEF5;padding:8px 0 10px}
 section,footer{margin:0 8px 8px;border-radius:30px;overflow:hidden}
-.hero{height:828px}
+.hero{height:870px}
 .t-white{background:#fff}
 .t-light{background:#E1E9F3}
 .t-navy{background:#1C2636}
@@ -237,7 +237,14 @@ h2 i{font-style:normal}
 .tiles a:nth-child(2),.tiles a:nth-child(3){background:#fff;border-color:#fff;color:#1C2636}
 .tiles a:nth-child(2) span,.tiles a:nth-child(3) span{color:#465063}
 .tiles a:nth-child(2) em,.tiles a:nth-child(3) em{color:#3F5578}
-.motto{font-family:Play;font-size:21px;line-height:1.15;color:#fff;text-shadow:0 1px 10px rgba(28,38,54,.5)}.hero .hd{align-items:center;padding-top:3px}.hero .hd .burger{margin-top:0}
+.motto{font-family:Play;font-size:23px;line-height:1.22;color:#fff;text-shadow:0 1px 10px rgba(28,38,54,.5)}.hero .hd{align-items:center;padding:34px 24px 0}.hero .hd .burger{margin-top:0}
+.promo{display:flex;gap:20px;align-items:center;padding:30px 24px 32px}
+.promo img{width:112px;flex:none;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4))}
+.promo .kick{color:#F7A9B0}
+.promo h2{font-size:25px;margin-top:8px;line-height:1.1}
+.promo h2 em{display:block;font-style:italic;font-weight:600;color:#F3434F}
+.promo .p{font-size:13.5px;margin-top:8px;line-height:1.5}
+.promo .pill{margin-top:14px;padding:12px 14px;font-size:14px;background:#C8213A;color:#fff}
 html{background:#D9DEE6}img{max-width:100%}
 .lang{margin-top:18px;font-size:13px;letter-spacing:.06em}.lang a{color:inherit;opacity:.7}.lang b{font-weight:700}
 .more{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:600;color:#fff;text-decoration:underline;text-underline-offset:3px;opacity:.9}
@@ -253,6 +260,12 @@ html{background:#D9DEE6}img{max-width:100%}
 <a class="pill iv" href="#kontakty">Записаться на сессию</a>
 <a class=link href="#mezhi">Бесплатный тест о личных границах</a>
 </div>
+</section><section class="t-navy dark promo">
+<a href="/karty-pochuttiv/" aria-hidden="true" tabindex="-1"><img src="/karty-pochuttiv/box.webp" alt="" width="112" loading="lazy"></a>
+<div><div class=kick>Новинка</div>
+<h2>Карты чувств <em>«Червона Шапочка»</em></h2>
+<div class=p>40 метафорических карт, чтобы заметить и назвать свои чувства. Колода на украинском языке.</div>
+<a class=pill href="/karty-pochuttiv/">Смотреть колоду</a></div>
 </section><section class="t-white sec" id=about>
 <div class=kick>Знакомство</div>
 <h2>Меня зовут Илона.<br><i>Я психолог.</i></h2>
@@ -311,6 +324,7 @@ html{background:#D9DEE6}img{max-width:100%}
 <a href="#zapyty"><b>С чем я работаю</b><span>Темы, с которыми можно прийти</span></a>
 <a href="#samoperevirka"><b>Самопроверка</b><span>Тесты на тревогу и депрессию</span></a>
 <a href="#mezhi"><b>Личные границы</b><span>Бесплатный тест и тетрадь</span></a>
+<a href="/karty-pochuttiv/"><b>Карты чувств</b><span>Метафорическая колода «Червона Шапочка»</span></a>
 <a href="#materialy"><b>Материалы</b><span>Статьи, книги, позже лекции</span></a>
 <a href="#pytannia"><b>Вопросы и ответы</b><span>Что стоит знать перед сессией</span></a>
 <a href="#kontakty"><b>Контакты</b><span>Telegram, Instagram, телефон</span></a>
