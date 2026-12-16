@@ -102,6 +102,9 @@ footer{padding:34px 24px 40px;text-align:center;font-size:12px;color:#C6D4E8;bac
 footer b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:18px;color:#fff;margin-bottom:6px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{grid-template-columns:1.1fr .9fr;align-items:center}}
 @media(prefers-reduced-motion:reduce){.card .in{transition:none}}
+.disc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.disc span{background:#fff;border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:700;color:var(--navy)}.disc span i{font-style:normal;color:var(--red)}
+.sum{background:#fff;border-radius:14px;padding:12px 16px;font-size:15px;line-height:1.45}.sum b{font-size:18px}.sum small{display:block;color:var(--muted);font-size:13px}
+.midb label{color:#fff}.midb .ok{color:var(--navy)}.midb .err{color:#FFB3B8}
 .chk{display:flex;align-items:center;gap:10px;font-size:15px}.chk input{width:20px;height:20px;margin:0;padding:0;flex:none}
 </style>
 </head>
@@ -158,10 +161,20 @@ footer b{display:block;font-family:"Playfair Display",serif;font-weight:400;font
 <div class="price"><b>349 грн</b><span>один раз, доступ назавжди</span></div>
 <div class="ways">
 <div class="st"><div class="n">1</div><div><div class="t">Натисніть «Оплатити»</div><div class="d">Відкриється ваш банк, рахунок уже вписаний. Вкажіть суму 349 грн і призначення платежу.</div></div></div>
-<div class="st"><div class="n">2</div><div><div class="t">Надішліть квитанцію й пошту</div><div class="d">В Instagram Direct або Telegram: квитанцію про оплату та пошту, з якою ви входите в Google.</div></div></div>
+<div class="st"><div class="n">2</div><div><div class="t">Заповніть коротку форму</div><div class="d">Ім’я, пошта, з якою ви входите в Google, і коли оплатили. Форма нижче, під кнопкою оплати.</div></div></div>
 <div class="st"><div class="n">3</div><div><div class="t">Отримайте доступ</div><div class="d">Я перевірю оплату й відкрию колоду для вашої пошти. Посилання прийде від Google Диску.</div></div></div>
 </div>
 <div class="box"><b>Оплата за посиланням</b>Отримувач: ФОП Абдукарімова Ілона<br>Сума: <b style="display:inline;font-size:inherit">349 грн</b><br>Призначення платежу:<div class="purpose">Електронна колода «Червона Шапочка»</div><a class="pill red" id="paybtn" href="https://bank.gov.ua/qr/QkNECjAwMgoxClVDVAoK0KTQntCfINCQ0LHQtNGD0LrQsNGA0ZbQvNC-0LLQsCDQhtC70L7QvdCwINCQ0LHQtNGD0LzRg9GC0LDQu9GW0LLQvdCwClVBMzgzMjIwMDEwMDAwMDI2MDA1MzgwMTIyMDYyCgozMjUwODAzMTIyCgoKCgo=" target="_blank" rel="noopener">Оплатити 349 грн</a></div>
+<form id="paid" novalidate>
+<label>Ваше ім’я<input id="pn" name="name" autocomplete="name" required></label>
+<label>Пошта, з якою ви входите в Google<input id="pe" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" required></label>
+<label>Коли оплатили<input id="pw" name="paid" placeholder="Наприклад, сьогодні о 14:20, Monobank" required></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="pill red" type="submit">Я оплатив(ла), надіслати</button>
+</form>
+<div class="err" id="perr">Не вдалося надіслати. Напишіть мені, будь ласка, в Instagram або Telegram, і я відкрию доступ.</div>
+<div class="ok" id="pok">Дякую! Я перевірю оплату й відкрию колоду для вашої пошти. Якщо можете, надішліть квитанцію в Instagram або Telegram, так я перевірю швидше.</div>
+<p class="note">Квитанцію можна надіслати сюди:</p>
 <div class="row" id="contact">
 <a class="pill iv" href="https://ig.me/m/ilona_abdukarimova" target="_blank" rel="noopener">Instagram ↗</a>
 <a class="pill ol" href="https://t.me/ilona_abdukarimova" target="_blank" rel="noopener">Telegram ↗</a>
@@ -180,13 +193,15 @@ footer b{display:block;font-family:"Playfair Display",serif;font-weight:400;font
 </div>
 <div class="price" style="color:var(--navy)"><b>799 грн</b><span style="color:var(--muted)">ціна передзамовлення</span></div>
 <p class="p" style="margin-top:8px"><b>649 грн</b>, якщо ви вже купили електронну колоду.</p>
+<div class="disc"><span>2 колоди <i>−10%</i></span><span>3–4 колоди <i>−15%</i></span><span>від 5 колод <i>−20%</i></span></div>
 <form id="pre" novalidate>
 <label>Прізвище, ім’я, по батькові<input id="nm" name="name" autocomplete="name" required></label>
 <label>Телефон<input id="ct" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380" required></label>
 <label>Місто<input id="cy" name="city" autocomplete="address-level2" required></label>
 <label>Відділення Нової пошти<input id="np" name="np" placeholder="Наприклад, №12" required></label>
-<label>Скільки колод<select id="qt" name="qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></label>
+<label>Скільки колод<select id="qt" name="qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option value="10+">більше 10</option></select></label>
 <label class="chk"><input type="checkbox" id="had" name="has_pdf"> У мене вже є електронна колода</label>
+<div class="sum" id="sum" aria-live="polite"></div>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="pill nv" type="submit">Передзамовити</button>
 </form>
@@ -207,6 +222,13 @@ const pb=document.getElementById('paybtn');if(!pb.getAttribute('href').startsWit
 const f=document.getElementById('pre');
 // Адреса веб-застосунку Google Apps Script, який пише заявки в таблицю «Червона Шапочка — передзамовлення друкованої колоди»
 const PREORDER_URL='https://script.google.com/macros/s/AKfycbwgw1QNI9mQC0CkdMvciL1_rg71Kqg5XsE0bEBFpLD0gw3C3yFrG-ztywHbJQv9BG9sww/exec';
+const sumBox=document.getElementById('sum');
+const word=n=>{const a=n%10,b=n%100;return a==1&&b!=11?'колода':a>=2&&a<=4&&(b<12||b>14)?'колоди':'колод'};
+const money=x=>x.toLocaleString('uk-UA').replace(/\u00a0/g,' ');
+function calc(){const q=f.qt.value,n=parseInt(q,10)||1,d=n>=5?.2:n>=3?.15:n>=2?.1:0,b=799*(1-d),use=f.had.checked&&649<b,each=Math.round(use?649:b);
+let t=n==1?'1 колода: <b>'+money(each)+' грн</b>':(q=='10+'?'Від 10 колод: ':n+' '+word(n)+': ')+money(n)+' × '+money(each)+' грн = <b>'+money(each*n)+' грн</b>';
+t+='<small>'+(use?'ціна для тих, хто вже купив електронну колоду':d?'знижка '+Math.round(d*100)+'% за кількість':'ціна передзамовлення')+(q=='10+'?'. Точну кількість уточню з вами.':'')+'</small>';sumBox.innerHTML=t}
+f.qt.addEventListener('change',calc);f.had.addEventListener('change',calc);calc();
 const btn=f.querySelector('button[type=submit]'),okBox=document.getElementById('ok'),errBox=document.getElementById('err');
 f.addEventListener('submit',async e=>{
 e.preventDefault();errBox.classList.remove('on');
@@ -217,6 +239,16 @@ try{
 if(PREORDER_URL.startsWith('https://script.google.com/')){await fetch(PREORDER_URL,{method:'POST',mode:'no-cors',body:data})}
 f.style.display='none';okBox.classList.add('on');
 }catch(err){errBox.classList.add('on');btn.disabled=false;btn.textContent='Передзамовити'}
+});
+const pf=document.getElementById('paid'),pbtn=pf.querySelector('button[type=submit]'),pok=document.getElementById('pok'),perr=document.getElementById('perr');
+pf.addEventListener('submit',async e=>{
+e.preventDefault();perr.classList.remove('on');
+const miss=[pf.pn,pf.pe,pf.pw].find(x=>!x.value.trim());if(miss){miss.focus();return}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(pf.pe.value.trim())){pf.pe.focus();return}
+const data=new URLSearchParams({type:'pdf',name:pf.pn.value.trim(),email:pf.pe.value.trim(),paid:pf.pw.value.trim(),website:pf.website.value});
+pbtn.disabled=true;pbtn.textContent='Надсилаю…';
+try{await fetch(PREORDER_URL,{method:'POST',mode:'no-cors',body:data});pf.style.display='none';pok.classList.add('on')}
+catch(err){perr.classList.add('on');pbtn.disabled=false;pbtn.textContent='Я оплатив(ла), надіслати'}
 });
 }
 </script>
