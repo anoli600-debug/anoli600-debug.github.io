@@ -181,8 +181,10 @@ footer b{display:block;font-family:"Playfair Display",serif;font-weight:400;font
 <div class="price" style="color:var(--navy)"><b>799 грн</b><span style="color:var(--muted)">ціна передзамовлення</span></div>
 <p class="p" style="margin-top:8px"><b>649 грн</b>, якщо ви вже купили електронну колоду.</p>
 <form id="pre" novalidate>
-<label>Ваше ім’я<input id="nm" name="name" autocomplete="name" required></label>
-<label>Telegram або телефон<input id="ct" name="contact" autocomplete="tel" required></label>
+<label>Прізвище, ім’я, по батькові<input id="nm" name="name" autocomplete="name" required></label>
+<label>Телефон<input id="ct" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380" required></label>
+<label>Місто<input id="cy" name="city" autocomplete="address-level2" required></label>
+<label>Відділення Нової пошти<input id="np" name="np" placeholder="Наприклад, №12" required></label>
 <label>Скільки колод<select id="qt" name="qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></label>
 <label class="chk"><input type="checkbox" id="had" name="has_pdf"> У мене вже є електронна колода</label>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -190,7 +192,7 @@ footer b{display:block;font-family:"Playfair Display",serif;font-weight:400;font
 </form>
 <div class="err" id="err">Не вдалося надіслати заявку. Напишіть мені, будь ласка, в Instagram або Telegram, і я все запишу.</div>
 <div class="ok" id="ok">Дякую! Я напишу вам, коли колода буде готова, і ми узгодимо оплату й доставку.</div>
-<p class="note">Передзамовлення ще не оплата. Ваші ім’я й контакт бачу лише я, щоб написати вам про колоду.</p>
+<p class="note">Передзамовлення ще не оплата. Ваші дані бачу лише я: щоб зв’язатися з вами й надіслати колоду Новою поштою.</p>
 </section>
 
 <footer><b>Ілона Абдукарімова</b>Клінічна психологиня · Працюю в гештальт-підході<br>© 2026</footer>
@@ -208,8 +210,8 @@ const PREORDER_URL='https://script.google.com/macros/s/AKfycbwgw1QNI9mQC0CkdMvci
 const btn=f.querySelector('button[type=submit]'),okBox=document.getElementById('ok'),errBox=document.getElementById('err');
 f.addEventListener('submit',async e=>{
 e.preventDefault();errBox.classList.remove('on');
-if(!f.nm.value.trim()||!f.ct.value.trim()){(f.nm.value.trim()?f.ct:f.nm).focus();return}
-const data=new URLSearchParams({name:f.nm.value.trim(),contact:f.ct.value.trim(),qty:f.qt.value,has_pdf:f.had.checked?'yes':'no',website:f.website.value});
+const req=[f.nm,f.ct,f.cy,f.np];const miss=req.find(x=>!x.value.trim());if(miss){miss.focus();return}
+const data=new URLSearchParams({name:f.nm.value.trim(),phone:f.ct.value.trim(),contact:f.ct.value.trim(),city:f.cy.value.trim(),np:f.np.value.trim(),qty:f.qt.value,has_pdf:f.had.checked?'yes':'no',website:f.website.value});
 btn.disabled=true;btn.textContent='Надсилаю…';
 try{
 if(PREORDER_URL.startsWith('https://script.google.com/')){await fetch(PREORDER_URL,{method:'POST',mode:'no-cors',body:data})}
