@@ -1,7 +1,7 @@
 /* Новий дизайн для внутрішніх сторінок (теми, стаття, перша консультація, освіта) */
-@font-face{font-family:Play;src:url(/assets/v2/PlayfairDisplay.ttf);font-weight:400 900}
-@font-face{font-family:Play;src:url(/assets/v2/PlayfairDisplay-Italic.ttf);font-style:italic;font-weight:400 900}
-@font-face{font-family:Man;src:url(/assets/v2/Manrope.ttf);font-weight:200 800}
+@font-face{font-family:Play;src:url(/assets/v2/PlayfairDisplay.woff2) format("woff2"),url(/assets/v2/PlayfairDisplay.ttf) format("truetype");font-display:swap;font-weight:400 900}
+@font-face{font-family:Play;src:url(/assets/v2/PlayfairDisplay-Italic.woff2) format("woff2"),url(/assets/v2/PlayfairDisplay-Italic.ttf) format("truetype");font-display:swap;font-style:italic;font-weight:400 900}
+@font-face{font-family:Man;src:url(/assets/v2/Manrope.woff2) format("woff2"),url(/assets/v2/Manrope.ttf) format("truetype");font-display:swap;font-weight:200 800}
 :root{--paper:#FFFFFF;--ink:#1C2636;--muted:#4A5466;--rose:#5E7494;--rose-light:#C6D4E8;--lilac:#E1E9F3;--plum:#2C3E5C;--line:#E1E7EF;--serif:Play,Georgia,serif;--sans:Man,-apple-system,"Segoe UI",Arial,sans-serif}
 html{background:#D9DEE6;scroll-padding-top:20px}
 body{background:#D9DEE6;max-width:760px;margin:0 auto;padding:8px 0 0}
