@@ -161,7 +161,7 @@ footer b{display:block;font-family:"Playfair Display",serif;font-weight:400;font
 <p class="p">40 карт, сорочка та інструкція. Відкривається з телефона чи комп’ютера на Google Диску.</p>
 <div class="price"><b>349 грн</b><span>один раз, доступ назавжди</span></div>
 <div class="ways">
-<div class="st"><div class="n">1</div><div><div class="t">Натисніть «Оплатити»</div><div class="d">Відкриється ваш банк, рахунок уже вписаний. Вкажіть суму 349 грн і призначення платежу.</div></div></div>
+<div class="st"><div class="n">1</div><div><div class="t">Натисніть «Оплатити»</div><div class="d" id="paystep">Відкриється ваш банк, рахунок уже вписаний. Вкажіть суму 349 грн і призначення платежу.</div></div></div>
 <div class="st"><div class="n">2</div><div><div class="t">Заповніть коротку форму</div><div class="d">Ім’я, пошта, з якою ви входите в Google, і коли оплатили. Форма нижче, під кнопкою оплати.</div></div></div>
 <div class="st"><div class="n">3</div><div><div class="t">Отримайте доступ</div><div class="d">Я перевірю оплату й відкрию колоду для вашої пошти. Посилання прийде від Google Диску.</div></div></div>
 </div>
@@ -213,12 +213,20 @@ footer b{display:block;font-family:"Playfair Display",serif;font-weight:400;font
 <footer><b>Ілона Абдукарімова</b>Клінічна психологиня · Працюю в гештальт-підході<br>© 2026</footer>
 </div>
 <script>
+/* ===== ПОСИЛАННЯ НА ОПЛАТУ З СУМОЮ =====
+   Вставте посилання між лапками замість ВСТАВИТИ_... */
+const PAY_LINK_349="ВСТАВИТИ_ПОСИЛАННЯ_349";
+const PAY_LINK_249="ВСТАВИТИ_ПОСИЛАННЯ_249";
+const PAY_NOW="349"; /* 27 грудня змінимо на 249 */
+/* ======================================= */
+
 {
 const cards=[["joy","Радість","Легкість у тілі, хочеться бігти, стрибати, сміятися"],["zlist","Злість","Жар в обличчі, стиснуті кулаки й щелепи"],["strah","Страх","Холод, стиснутий живіт, хочеться сховатися або завмерти"],["sorom","Сором","Жар у щоках, очі вниз, хочеться зникнути"]];
 const g=document.getElementById('cards');
 g.innerHTML=cards.map(([k,n,d])=>`<button class="card" type="button" aria-label="Карта: натисніть, щоб побачити почуття"><div class="in"><div class="f"><img src="c_${k}.jpg" alt=""></div><div class="b"><b>${n}</b><span>${d}</span></div></div></button>`).join('');
 g.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)c.classList.toggle('on')});
 const pb=document.getElementById('paybtn');if(!pb.getAttribute('href').startsWith('https://')){pb.setAttribute('href','#contact');pb.removeAttribute('target')}
+const payLink=PAY_NOW==='249'?PAY_LINK_249:PAY_LINK_349;if(payLink.startsWith('https://bank.gov.ua/qr/')){pb.setAttribute('href',payLink);pb.setAttribute('target','_blank');document.getElementById('paystep').textContent='Відкриється ваш банк: рахунок, сума '+PAY_NOW+' грн і призначення вже вписані. Перевірте й підтвердіть платіж.'}
 const f=document.getElementById('pre');
 // Адреса веб-застосунку Google Apps Script, який пише заявки в таблицю «Червона Шапочка — передзамовлення друкованої колоди»
 const PREORDER_URL='https://script.google.com/macros/s/AKfycbwgw1QNI9mQC0CkdMvciL1_rg71Kqg5XsE0bEBFpLD0gw3C3yFrG-ztywHbJQv9BG9sww/exec';
