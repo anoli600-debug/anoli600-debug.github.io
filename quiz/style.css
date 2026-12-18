@@ -221,3 +221,15 @@ body{background:radial-gradient(ellipse 66% 54% at 84% 4%,#2a131d 0,transparent 
   .experience.result .gift-lite .gift-title{font-size:1.2rem;margin-bottom:12px}
   .frame:has(.experience.result) footer{margin-top:6px;font-size:.72rem}
 }
+
+/* 18.12: запис на консультацію зі знижкою на екрані результату. */
+.book-lite{margin-top:14px;border:1.5px solid #f3ebe4;background:#241b21;border-radius:10px;padding:16px}
+.book-lite .book-title{margin:0 0 10px;font-weight:800;font-size:1.12rem;color:#fff}
+.book-lite .book-off{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:4px;background:var(--red);color:#160b10;font-weight:900}
+.book-lite .book-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:10px 16px;border-radius:4px;background:#f3ebe4;color:#160b10;font-weight:800;text-decoration:none;text-align:center}
+.book-lite .book-btn:hover{background:#fff}
+@media(max-width:720px){
+.experience.result .result-lite{gap:14px}
+.experience.result .result-lite .book-lite{margin:0;padding:14px 16px}
+.experience.result .result-lite .book-lite .book-title{font-size:1.1rem;margin-bottom:10px}
+}
