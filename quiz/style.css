@@ -176,7 +176,7 @@ body{background:radial-gradient(ellipse 66% 54% at 84% 4%,#2a131d 0,transparent 
 }
 .gift.gift-v2{grid-template-columns:4.4em 1fr;border:1.5px solid var(--red);background:#2c1820}
 .gift-v2 .gift-title{grid-column:1/-1;margin:0;font-weight:800;font-size:1.05em;color:#fff;letter-spacing:.01em}
-.gift-v2 img{grid-row:auto}
+.gift-v2 img{grid-row:auto;width:4.4em;height:auto}
 .gift-v2 .gift-what{margin:0;font-size:.92em;line-height:1.35}
 .gift-v2 .gift-how{grid-column:1/-1;margin:0;font-size:.8em;line-height:1.35;color:#d9ccd2}
 .gift-v2 .gift-how b{color:#fff}
