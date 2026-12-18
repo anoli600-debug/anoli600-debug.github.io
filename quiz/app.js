@@ -12,6 +12,18 @@ const drawings={
   photo:'<rect x="66" y="43" width="148" height="128" rx="15" class="soft curve"/><circle cx="103" cy="80" r="11" class="light curve"/><path d="m82 149 42-37 19 17 29-30 25 28v23H82z" class="light curve"/><rect x="180" y="125" width="55" height="52" rx="9" class="soft curve"/><path d="M191 125v-6a16 16 0 0 1 32 0v6m-16 21v11" class="curve"/><path d="m244 97 14-8m-6 20 17-1" class="dash"/>',
   result:'<rect x="82" y="50" width="138" height="134" rx="9" class="soft curve"/><path d="M99 76h95m-95 22h95m-95 22h95m-95 22h70" class="dash"/><path d="m112 132 17 17 55-55" class="curve" stroke-width="4"/><path d="m225 69 12-12m-11 31 17-2M69 145l-14 6" class="curve"/>'
 };
+function typeLine(p,text){
+  p.textContent="";p.setAttribute("aria-label",text);
+  const spans=[...text].map(ch=>{const s=document.createElement("span");s.className="tw";s.setAttribute("aria-hidden","true");s.textContent=ch;p.append(s);return s;});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){spans.forEach(s=>s.classList.add("on"));return;}
+  const caret=document.createElement("span");caret.className="tw-caret";caret.setAttribute("aria-hidden","true");p.insertBefore(caret,spans[0]);
+  let i=0;setTimeout(function tick(){
+    if(!p.isConnected)return;
+    spans[i].classList.add("on");i++;
+    if(i<spans.length){p.insertBefore(caret,spans[i]);setTimeout(tick,spans[i-1].textContent===" "?40:60);}
+    else{p.append(caret);setTimeout(()=>caret.remove(),2000);}
+  },700);
+}
 function art(icon,label){
   const node=document.createElement("div");
   node.className="art";node.dataset.icon=icon;node.setAttribute("aria-hidden","true");
@@ -59,8 +71,8 @@ function render(focus=true){
     root.append(photoFor(q),section);updateChoices();
   }else{
     const x=RESULTS[resultKey(selected)],section=document.createElement("section");section.className="result-copy";
-    section.innerHTML='<p class="eyebrow">ЩО ТИ ПОМІТИЛА</p><h1 tabindex="-1"></h1><p class="reflection"></p><div class="try"><b>Одна фраза, яку можна спробувати</b><p></p></div><div class="gift gift-v2"><p class="gift-title">Твій безкоштовний зошит</p><img src="zoshyt-cover.webp" width="360" height="509" alt="Обкладинка зошита «Межі без почуття провини»"><p class="gift-what">«Межі без почуття провини»: вправи, щоб казати «ні» спокійніше.</p><a class="primary" href="https://ig.me/m/ilona_abdukarimova" target="_blank" rel="noreferrer">Забрати зошит у Direct</a><p class="gift-how">Відкриється Direct. Підпишись і надішли слово <b>ЗОШИТ</b>, зошит прийде одразу.</p></div><button type="button" class="again" data-action="restart">Пройти ще раз</button>';
-    section.querySelector("h1").textContent=x.title;section.querySelector(".reflection").textContent=x.body;section.querySelector(".try p").textContent=x.line;
+    section.innerHTML='<div class="result-lite"><h1 tabindex="-1"></h1><div class="try"><b>Спробуй сказати</b><p></p></div><div class="gift gift-lite"><img src="zoshyt-cover.webp" width="360" height="509" alt="Обкладинка зошита «Межі без почуття провини»"><div><p class="gift-title">Зошит у подарунок</p><a class="primary" href="https://ig.me/m/ilona_abdukarimova" target="_blank" rel="noreferrer">Забрати зошит</a><p class="gift-how">У Direct напиши слово <b>ЗОШИТ</b></p></div></div></div>';
+    section.querySelector("h1").textContent=x.title;typeLine(section.querySelector(".try p"),x.line);
     root.append(section,art("result","ОДНА ФРАЗА ДЛЯ СЕБЕ"));fitResult();
   }
   if(focus){const h=root.querySelector("h1");h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0);}

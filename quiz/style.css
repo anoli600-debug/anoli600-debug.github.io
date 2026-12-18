@@ -186,3 +186,38 @@ body{background:radial-gradient(ellipse 66% 54% at 84% 4%,#2a131d 0,transparent 
   .experience.result .gift-v2 .gift-what{font-size:.86em}
   .experience.result .gift-v2 .gift-how{font-size:.76em}
 }
+
+/* Спрощено 18.12: одна думка і одна кнопка на екрані. */
+.experience.hero .hero-copy.hero-lite{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(28px,5vw,64px)}
+.hero-lite h1{margin:0 0 22px}
+.hero-lite .lite-sub{margin:0 0 30px;font-size:1.3rem;line-height:1.4;color:#e9dde2}
+.hero-lite .primary{width:100%;max-width:360px;font-size:1.3rem;min-height:64px;padding:18px 24px}
+.result-lite h1{margin:0 0 22px}
+.result-lite .try{margin-bottom:22px}
+.tw{opacity:0}.tw.on{opacity:1}
+.tw-caret{display:inline-block;width:0;height:1.05em;border-left:2px solid currentColor;margin-right:-2px;vertical-align:-.12em;animation:tw-blink .8s steps(1) infinite}
+@keyframes tw-blink{50%{opacity:0}}
+.gift.gift-lite{grid-template-columns:76px 1fr;gap:16px;align-items:center;border:1.5px solid var(--red);background:#2c1820;padding:16px}
+.gift-lite img{width:76px;grid-row:auto}
+.gift-lite .gift-title{margin:0 0 10px;font-weight:800;font-size:1.12rem;color:#fff}
+.gift-lite .primary{width:100%;grid-column:auto}
+.gift-lite .gift-how{margin:8px 0 0;font-size:.84rem;line-height:1.3;color:#d9ccd2}
+@media(max-width:720px){
+  .experience.hero .hero-copy.hero-lite{flex:1 1 auto;width:100%;align-self:stretch;justify-content:flex-start;padding:4svh 18px 9svh}
+  .experience.hero .hero-copy.hero-lite>*{margin-left:0;margin-right:0;order:0}
+  .experience.hero .hero-lite h1{margin:0}
+  .experience.hero .hero-lite .lite-sub{margin:auto 0 26px}
+  .experience.hero .hero-lite .primary{max-width:none;font-size:1.35rem;min-height:68px}
+  .frame:has(.experience.result){min-height:100svh;display:flex;flex-direction:column;padding-top:10px;padding-bottom:6px}
+  .frame:has(.experience.result) .brand{margin:0 3px 8px}
+  .experience.result{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+  .experience.result .result-copy{flex:1 1 auto;display:flex;flex-direction:column;padding:22px 16px 18px}
+  .experience.result .result-lite{flex:1 1 auto;display:flex;flex-direction:column;gap:20px}
+  .experience.result .result-lite h1{margin:auto 0;text-align:center;font-size:2rem;line-height:1.15}
+  .experience.result .result-lite .try{margin:0;padding:20px 18px}
+  .experience.result .result-lite .try p{font-size:1.3rem;min-height:3.3em}
+  .experience.result .gift-lite{grid-template-columns:96px 1fr;gap:16px;padding:18px 16px;margin:0}
+  .experience.result .gift-lite img{width:96px}
+  .experience.result .gift-lite .gift-title{font-size:1.2rem;margin-bottom:12px}
+  .frame:has(.experience.result) footer{margin-top:6px;font-size:.72rem}
+}
