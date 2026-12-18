@@ -43,7 +43,7 @@ function photoFor(question){
 function render(focus=true){
   root.replaceChildren();root.className="experience "+screen;
   if(screen==="hero"){
-    root.append(document.querySelector("#hero").content.cloneNode(true),document.querySelector("#cover-art").content.cloneNode(true));
+    root.append(document.querySelector("#hero").content.cloneNode(true));
   }else if(screen==="question"){
     const q=QUIZ[step], section=document.createElement("section");
     section.className="question-copy";
@@ -59,7 +59,7 @@ function render(focus=true){
     root.append(photoFor(q),section);updateChoices();
   }else{
     const x=RESULTS[resultKey(selected)],section=document.createElement("section");section.className="result-copy";
-    section.innerHTML='<p class="eyebrow">ЩО ТИ ПОМІТИЛА</p><h1 tabindex="-1"></h1><p class="reflection"></p><div class="try"><b>Одна фраза, яку можна спробувати</b><p></p></div><div class="gift"><img src="zoshyt-cover.webp" width="360" height="509" alt="Обкладинка зошита «Межі без почуття провини»"><p>Хочеш потренуватися? Підпишись і напиши мені в Direct слово <b>ЗОШИТ</b>, і я надішлю зошит «Межі без почуття провини».</p><a class="primary" href="https://ig.me/m/ilona_abdukarimova" target="_blank" rel="noreferrer">Отримати зошит</a></div><button type="button" class="again" data-action="restart">Пройти ще раз</button>';
+    section.innerHTML='<p class="eyebrow">ЩО ТИ ПОМІТИЛА</p><h1 tabindex="-1"></h1><p class="reflection"></p><div class="try"><b>Одна фраза, яку можна спробувати</b><p></p></div><div class="gift gift-v2"><p class="gift-title">Твій безкоштовний зошит</p><img src="zoshyt-cover.webp" width="360" height="509" alt="Обкладинка зошита «Межі без почуття провини»"><p class="gift-what">«Межі без почуття провини»: вправи, щоб казати «ні» спокійніше.</p><a class="primary" href="https://ig.me/m/ilona_abdukarimova" target="_blank" rel="noreferrer">Забрати зошит у Direct</a><p class="gift-how">Відкриється Direct. Підпишись і надішли слово <b>ЗОШИТ</b>, зошит прийде одразу.</p></div><button type="button" class="again" data-action="restart">Пройти ще раз</button>';
     section.querySelector("h1").textContent=x.title;section.querySelector(".reflection").textContent=x.body;section.querySelector(".try p").textContent=x.line;
     root.append(section,art("result","ОДНА ФРАЗА ДЛЯ СЕБЕ"));fitResult();
   }

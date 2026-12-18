@@ -167,3 +167,22 @@ body{background:radial-gradient(ellipse 66% 54% at 84% 4%,#2a131d 0,transparent 
   .experience.hero .intro{order:6}
   .experience.hero .support{order:7}
 }
+
+/* Пропозиція 18.12: перший екран без фото, помітніший блок із зошитом. */
+@media(max-width:720px){
+  .experience.hero{justify-content:center}
+  .experience.hero .hero-copy h1{margin-top:22px}
+  .experience.hero .intro{margin-top:8px}
+}
+.gift.gift-v2{grid-template-columns:4.4em 1fr;border:1.5px solid var(--red);background:#2c1820}
+.gift-v2 .gift-title{grid-column:1/-1;margin:0;font-weight:800;font-size:1.05em;color:#fff;letter-spacing:.01em}
+.gift-v2 img{grid-row:auto}
+.gift-v2 .gift-what{margin:0;font-size:.92em;line-height:1.35}
+.gift-v2 .gift-how{grid-column:1/-1;margin:0;font-size:.8em;line-height:1.35;color:#d9ccd2}
+.gift-v2 .gift-how b{color:#fff}
+@media(max-width:720px){
+  .experience.result .gift-v2{grid-template-columns:4.4em 1fr}
+  .experience.result .gift-v2 img{width:4.4em}
+  .experience.result .gift-v2 .gift-what{font-size:.86em}
+  .experience.result .gift-v2 .gift-how{font-size:.76em}
+}
