@@ -1,0 +1,40 @@
+/* Комікс «Марта і всі свої»: архів і сторінка випуску */
+.km-intro{font-size:16.5px;line-height:1.65;color:#2B3445;margin:16px 0 0}
+.km-h2{font-family:Play;font-weight:400;font-size:28px;margin:34px 0 16px;color:var(--ink)}
+.km-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:620px){.km-grid{grid-template-columns:1fr 1fr}}
+.km-card{display:flex;flex-direction:column;background:#F1F4F8;border-radius:22px;overflow:hidden;color:var(--ink);text-decoration:none}
+.km-cover{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center}
+.km-ph{background:repeating-linear-gradient(135deg,#E1E9F3 0 14px,#EEF2F8 14px 28px);border:2px dashed #AFC0D8;color:#5E7494}
+.km-cover span{font-family:Play;font-size:64px;line-height:1}
+.km-plus span{font-family:Man;font-size:44px}
+.km-meta{display:flex;flex-direction:column;gap:6px;padding:16px 18px 20px}
+.km-no{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;color:var(--rose)}
+.km-no em{font-style:normal;color:#8A95A8}
+.km-t{font-family:Play;font-size:22px;line-height:1.2}
+.km-d{font-size:14.5px;line-height:1.5;color:#4A5466}
+.km-go{font-size:14px;font-weight:600;color:var(--rose);margin-top:4px}
+.km-next{background:#fff;border:1px solid var(--line)}
+.km-strip{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.km-page{margin:0;aspect-ratio:4/5;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.km-page span{font-family:Play;font-size:26px}
+.km-page small{font-size:12.5px;color:#5E7494}
+.km-page img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}
+.km-razbir{margin-top:30px;background:#E1E9F3;border-radius:22px;padding:24px 22px 22px}
+.km-razbir h2{font-family:Play;font-weight:400;font-size:clamp(25px,4vw,30px);color:var(--plum);margin:8px 0 16px;line-height:1.15}
+.km-r{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.km-r b{display:block;font-size:13px;letter-spacing:.04em;color:var(--rose);margin-bottom:4px}
+.km-r p{margin:0;font-size:15.5px;line-height:1.55;color:#2B3445}
+.km-q{border-left:4px solid #5E7494}
+.km-razbir .reader-byline{margin-top:14px;color:#4A5466}
+.km-cta{margin-top:26px;background:#1C2636;color:#fff;border-radius:22px;padding:28px 22px;text-align:center}
+.km-cta h2{font-family:Play;font-weight:400;font-size:28px;color:#fff;margin:0 0 10px}
+.km-cta p{font-size:15px;line-height:1.55;color:#C3CBD8;margin:0 0 18px}
+.km-cta .button{width:100%;background:#fff!important;color:#1C2636!important}
+.km-ig{display:inline-block;margin-top:16px;font-size:13.5px;font-weight:600;color:#AFC0D8;text-decoration:underline;text-underline-offset:3px}
+.km-pn{display:flex;justify-content:space-between;align-items:center;margin-top:24px;font-size:14px;font-weight:600}
+.km-pn a{color:var(--rose)}
+.km-off{color:#B5BDCB}
+.km-next{flex-direction:row;align-items:center}
+.km-next .km-cover{aspect-ratio:auto;width:84px;height:84px;margin:14px 0 14px 14px;border-radius:14px;flex:none}
+.km-next .km-meta{padding:14px 16px}
