@@ -68,7 +68,7 @@
   check();
 
   root.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="ig.me"], a[href*="start=zoshyt"]');
+    var a = e.target.closest && e.target.closest('a[href*="ig.me"]');
     if (a) send("zoshyt");
     var r = e.target.closest && e.target.closest('[data-action="restart"]');
     if (r) send("restart");
