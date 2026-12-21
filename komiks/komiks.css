@@ -1,40 +1,58 @@
-/* Комікс «Марта і всі свої»: архів і сторінка випуску */
-.km-intro{font-size:16.5px;line-height:1.65;color:#2B3445;margin:16px 0 0}
-.km-h2{font-family:Play;font-weight:400;font-size:28px;margin:34px 0 16px;color:var(--ink)}
-.km-grid{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:620px){.km-grid{grid-template-columns:1fr 1fr}}
-.km-card{display:flex;flex-direction:column;background:#F1F4F8;border-radius:22px;overflow:hidden;color:var(--ink);text-decoration:none}
-.km-cover{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center}
-.km-ph{background:repeating-linear-gradient(135deg,#E1E9F3 0 14px,#EEF2F8 14px 28px);border:2px dashed #AFC0D8;color:#5E7494}
-.km-cover span{font-family:Play;font-size:64px;line-height:1}
-.km-plus span{font-family:Man;font-size:44px}
-.km-meta{display:flex;flex-direction:column;gap:6px;padding:16px 18px 20px}
-.km-no{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;color:var(--rose)}
-.km-no em{font-style:normal;color:#8A95A8}
-.km-t{font-family:Play;font-size:22px;line-height:1.2}
-.km-d{font-size:14.5px;line-height:1.5;color:#4A5466}
-.km-go{font-size:14px;font-weight:600;color:var(--rose);margin-top:4px}
-.km-next{background:#fff;border:1px solid var(--line)}
-.km-strip{display:flex;flex-direction:column;gap:12px;margin-top:28px}
-.km-page{margin:0;aspect-ratio:4/5;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
-.km-page span{font-family:Play;font-size:26px}
-.km-page small{font-size:12.5px;color:#5E7494}
-.km-page img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}
-.km-razbir{margin-top:30px;background:#E1E9F3;border-radius:22px;padding:24px 22px 22px}
-.km-razbir h2{font-family:Play;font-weight:400;font-size:clamp(25px,4vw,30px);color:var(--plum);margin:8px 0 16px;line-height:1.15}
-.km-r{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px}
-.km-r b{display:block;font-size:13px;letter-spacing:.04em;color:var(--rose);margin-bottom:4px}
-.km-r p{margin:0;font-size:15.5px;line-height:1.55;color:#2B3445}
-.km-q{border-left:4px solid #5E7494}
-.km-razbir .reader-byline{margin-top:14px;color:#4A5466}
-.km-cta{margin-top:26px;background:#1C2636;color:#fff;border-radius:22px;padding:28px 22px;text-align:center}
-.km-cta h2{font-family:Play;font-weight:400;font-size:28px;color:#fff;margin:0 0 10px}
-.km-cta p{font-size:15px;line-height:1.55;color:#C3CBD8;margin:0 0 18px}
-.km-cta .button{width:100%;background:#fff!important;color:#1C2636!important}
-.km-ig{display:inline-block;margin-top:16px;font-size:13.5px;font-weight:600;color:#AFC0D8;text-decoration:underline;text-underline-offset:3px}
-.km-pn{display:flex;justify-content:space-between;align-items:center;margin-top:24px;font-size:14px;font-weight:600}
-.km-pn a{color:var(--rose)}
-.km-off{color:#B5BDCB}
-.km-next{flex-direction:row;align-items:center}
-.km-next .km-cover{aspect-ratio:auto;width:84px;height:84px;margin:14px 0 14px 14px;border-radius:14px;flex:none}
-.km-next .km-meta{padding:14px 16px}
+/* Комікс «Марта і всі свої»: окремий поп-арт розділ */
+@font-face{font-family:KmMono;src:url(/komiks/fonts/rubikmono-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:KmMono;src:url(/komiks/fonts/rubikmono-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199;font-display:swap}
+@font-face{font-family:KmSans;src:url(/komiks/fonts/rubik-cyr.woff2) format("woff2");font-weight:300 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:KmSans;src:url(/komiks/fonts/rubik-lat.woff2) format("woff2");font-weight:300 900;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199;font-display:swap}
+:root{--k-ink:#111;--k-yel:#FFD23F;--k-red:#FF3B4E;--k-cyan:#1EC8F0;--k-pink:#FF7EB6;--k-paper:#FFF8E7}
+body.km-body{background:#111}
+.km-body .v2-top{background:#111}
+main.km{background:var(--k-paper);color:var(--k-ink);font-family:KmSans,Arial,sans-serif;padding:0 0 34px;border:4px solid #111}
+.km-dots{background-color:var(--k-yel);background-image:radial-gradient(#E8A900 22%,transparent 23%);background-size:12px 12px}
+.km-hero{position:relative;padding:34px 22px 40px;border-bottom:4px solid #111;overflow:hidden}
+.km-hero .km-back{display:inline-block;font-weight:700;font-size:14px;color:#111;background:#fff;border:3px solid #111;border-radius:30px;padding:5px 12px;box-shadow:3px 3px 0 #111;margin-bottom:18px}
+.km-label{display:inline-block;font-family:KmMono;font-size:12px;letter-spacing:.06em;background:#111;color:var(--k-yel);padding:6px 10px;transform:rotate(-2deg)}
+.km-title{font-family:KmMono;font-weight:400;font-size:clamp(38px,11vw,64px);line-height:1.02;margin:44px 0 0;color:#fff;-webkit-text-stroke:2.5px #111;paint-order:stroke fill;text-shadow:5px 5px 0 var(--k-red);text-transform:uppercase}
+.km-title.sm{font-size:clamp(28px,8vw,46px)}
+.km-burst{position:absolute;top:12px;right:10px;width:112px;height:112px;background:var(--k-red);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-family:KmMono;font-size:9.5px;line-height:1.2;transform:rotate(12deg);clip-path:polygon(50% 0,61% 17%,79% 7%,78% 27%,98% 27%,86% 43%,100% 57%,81% 64%,88% 83%,68% 80%,61% 100%,50% 85%,39% 100%,32% 80%,12% 83%,19% 64%,0 57%,14% 43%,2% 27%,22% 27%,21% 7%,39% 17%)}
+.km-bubble{position:relative;background:#fff;border:3px solid #111;border-radius:22px;padding:16px 18px;margin-top:24px;font-size:16.5px;line-height:1.5;font-weight:500;box-shadow:5px 5px 0 #111}
+.km-bubble:after{content:"";position:absolute;left:34px;bottom:-19px;width:26px;height:20px;background:#fff;border-left:3px solid #111;border-bottom:3px solid #111;transform:skewX(-35deg)}
+.km-by{margin:26px 0 0;font-size:13px;font-weight:700;color:#111}
+.km-sec{padding:28px 22px 0}
+.km-h2{font-family:KmMono;font-weight:400;font-size:22px;text-transform:uppercase;margin:0 0 16px;color:#111}
+.km-month{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font-family:KmMono;font-size:13px;text-transform:uppercase}
+.km-month:after{content:"";flex:1;height:3px;background:#111}
+.km-card{display:block;background:#fff;border:4px solid #111;box-shadow:7px 7px 0 #111;color:#111;text-decoration:none;transform:rotate(-1deg);margin-bottom:8px}
+.km-card:nth-of-type(even){transform:rotate(1deg)}
+.km-cover{position:relative;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;border-bottom:4px solid #111;background-color:var(--k-cyan);background-image:radial-gradient(#0E9CC0 22%,transparent 23%);background-size:12px 12px}
+.km-cover .no{font-family:KmMono;font-size:70px;color:#fff;-webkit-text-stroke:3px #111;paint-order:stroke fill;text-shadow:6px 6px 0 var(--k-pink)}
+.km-cover .ph{position:absolute;bottom:12px;left:12px;right:12px;background:#fff;border:3px solid #111;font-size:12.5px;font-weight:700;padding:6px 8px;text-align:center}
+.km-cover .tag{position:absolute;top:12px;left:12px;background:var(--k-red);color:#fff;font-family:KmMono;font-size:11px;padding:5px 8px;border:3px solid #111}
+.km-meta{display:block;padding:14px 16px 16px}
+.km-t{display:block;font-weight:900;font-size:21px;line-height:1.2}
+.km-d{display:block;font-size:14.5px;line-height:1.45;margin-top:6px;font-weight:500}
+.km-go{display:inline-block;margin-top:12px;background:var(--k-yel);border:3px solid #111;padding:7px 14px;font-weight:900;font-size:14px;box-shadow:3px 3px 0 #111}
+.km-soon{display:flex;gap:14px;align-items:center;background:#fff;border:3px dashed #111;padding:14px;font-weight:700;font-size:14.5px}
+.km-soon b{flex:none;width:58px;height:58px;display:flex;align-items:center;justify-content:center;font-family:KmMono;font-size:12px;background:var(--k-pink);border:3px solid #111}
+.km-strip{display:flex;flex-direction:column;gap:14px;padding:24px 16px 0}
+.km-page{margin:0;aspect-ratio:4/5;background:#fff;border:4px solid #111;box-shadow:6px 6px 0 #111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background-image:radial-gradient(#e7e1d1 22%,transparent 23%);background-size:12px 12px}
+.km-page span{font-family:KmMono;font-size:22px}
+.km-page small{font-size:12.5px;font-weight:700}
+.km-page img{width:100%;height:100%;object-fit:cover;display:block}
+.km-razbir{margin:30px 16px 0;padding:22px 16px 18px;border:4px solid #111;background-color:var(--k-pink);background-image:radial-gradient(#F25C9B 22%,transparent 23%);background-size:12px 12px;box-shadow:7px 7px 0 #111}
+.km-razbir .km-label{background:#fff;color:#111;border:3px solid #111}
+.km-razbir h2{font-family:KmMono;font-weight:400;font-size:clamp(22px,6vw,30px);line-height:1.1;margin:14px 0 6px;color:#fff;-webkit-text-stroke:2px #111;paint-order:stroke fill;text-transform:uppercase}
+.km-r{position:relative;background:#fff;border:3px solid #111;border-radius:20px;padding:12px 14px;margin-top:22px}
+.km-r:after{content:"";position:absolute;left:28px;bottom:-16px;width:20px;height:16px;background:#fff;border-left:3px solid #111;border-bottom:3px solid #111;transform:skewX(-35deg)}
+.km-r:nth-of-type(even):after{left:auto;right:28px;transform:skewX(35deg);border-left:0;border-right:3px solid #111}
+.km-r b{display:block;font-weight:900;font-size:13px;text-transform:uppercase;color:var(--k-red);margin-bottom:3px}
+.km-r p{margin:0;font-size:15.5px;line-height:1.5;font-weight:500}
+.km-razbir .km-by{margin-top:26px;background:#fff;border:3px solid #111;padding:8px 10px;font-size:12.5px}
+.km-cta{margin:30px 16px 0;background:#111;color:#fff;border:4px solid #111;padding:26px 18px;text-align:center;box-shadow:7px 7px 0 var(--k-cyan)}
+.km-cta h2{font-family:KmMono;font-weight:400;font-size:22px;line-height:1.15;color:var(--k-yel);margin:0 0 10px;text-transform:uppercase}
+.km-cta p{font-size:15px;line-height:1.5;color:#eee;margin:0 0 18px}
+.km-btn{display:block;background:var(--k-yel);color:#111;border:3px solid #fff;font-weight:900;font-size:16px;padding:15px 18px;box-shadow:4px 4px 0 var(--k-red);text-decoration:none}
+.km-ig{display:inline-block;margin-top:16px;font-size:13.5px;font-weight:700;color:var(--k-cyan);text-decoration:underline;text-underline-offset:3px}
+.km-pn{display:flex;justify-content:space-between;align-items:center;margin:26px 16px 0;font-weight:900;font-size:14px}
+.km-pn a{color:#111;background:#fff;border:3px solid #111;padding:6px 12px;box-shadow:3px 3px 0 #111}
+.km-off{color:#b7ad97}
+.km-body .v2-foot{background:#111}
