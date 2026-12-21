@@ -71,8 +71,8 @@ function render(focus=true){
     root.append(photoFor(q),section);updateChoices();
   }else{
     const x=RESULTS[resultKey(selected)],section=document.createElement("section");section.className="result-copy";
-    section.innerHTML='<div class="result-lite"><h1 tabindex="-1"></h1><div class="try"><b>Спробуй сказати</b><p></p></div><div class="gift gift-lite"><img src="zoshyt-cover.webp" width="360" height="509" alt="Обкладинка зошита «Межі без почуття провини»"><div><p class="gift-title">Зошит у подарунок</p><a class="primary" href="https://ig.me/m/ilona_abdukarimova" target="_blank" rel="noreferrer">Забрати зошит</a><p class="gift-how">У Direct напиши слово <b>ЗОШИТ</b></p></div></div><div class="book-lite"><p class="book-title">Перша консультація <span class="book-off">−27%</span></p><a class="book-btn" href="https://t.me/ilona_psychology_reminders_bot?start=site" target="_blank" rel="noopener noreferrer" data-track="c_quiz_consult">Записатися на консультацію</a></div></div>';
-    section.querySelector("h1").textContent=x.title;typeLine(section.querySelector(".try p"),x.line);
+    section.innerHTML='<div class="result-lite result-z2"><p class="z2-eyebrow">Твій результат</p><h1 tabindex="-1"></h1><div class="z2-gift"><p class="z2-title"><span aria-hidden="true">📗</span> Зошит «Межі» у подарунок</p><a class="primary z2-btn" href="https://t.me/ilona_psychology_reminders_bot?start=zoshyt" target="_blank" rel="noopener noreferrer" data-track="c_quiz_zoshyt">Отримати в Telegram</a><a class="z2-book" href="https://t.me/ilona_psychology_reminders_bot?start=site" target="_blank" rel="noopener noreferrer" data-track="c_quiz_consult">Записатися зі знижкою −27%</a></div></div>';
+    section.querySelector("h1").textContent=x.title;
     root.append(section,art("result","ОДНА ФРАЗА ДЛЯ СЕБЕ"));fitResult();
   }
   if(focus){const h=root.querySelector("h1");h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0);}
