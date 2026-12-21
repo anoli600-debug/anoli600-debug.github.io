@@ -3,17 +3,17 @@
 @font-face{font-family:KmMono;src:url(/komiks/fonts/rubikmono-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199;font-display:swap}
 @font-face{font-family:KmSans;src:url(/komiks/fonts/rubik-cyr.woff2) format("woff2");font-weight:300 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
 @font-face{font-family:KmSans;src:url(/komiks/fonts/rubik-lat.woff2) format("woff2");font-weight:300 900;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199;font-display:swap}
-:root{--k-ink:#111;--k-yel:#FFD23F;--k-red:#FF3B4E;--k-cyan:#1EC8F0;--k-pink:#FF7EB6;--k-paper:#FFF8E7}
+:root{--k-blue:#2F6BFF;--k-navy:#1C2636;--k-ink:#111;--k-yel:#FFD23F;--k-red:#FF3B4E;--k-cyan:#1EC8F0;--k-pink:#FF7EB6;--k-paper:#FFF8E7}
 body.km-body{background:#111}
 .km-body .v2-top{background:#111}
 main.km{background:var(--k-paper);color:var(--k-ink);font-family:KmSans,Arial,sans-serif;padding:0 0 34px;border:4px solid #111}
 .km-dots{background-color:var(--k-yel);background-image:radial-gradient(#E8A900 22%,transparent 23%);background-size:12px 12px}
 .km-hero{position:relative;padding:34px 22px 40px;border-bottom:4px solid #111;overflow:hidden}
 .km-hero .km-back{display:inline-block;font-weight:700;font-size:14px;color:#111;background:#fff;border:3px solid #111;border-radius:30px;padding:5px 12px;box-shadow:3px 3px 0 #111;margin-bottom:18px}
-.km-label{display:inline-block;font-family:KmMono;font-size:12px;letter-spacing:.06em;background:#111;color:var(--k-yel);padding:6px 10px;transform:rotate(-2deg)}
-.km-title{font-family:KmMono;font-weight:400;font-size:clamp(38px,11vw,64px);line-height:1.02;margin:44px 0 0;color:#fff;-webkit-text-stroke:2.5px #111;paint-order:stroke fill;text-shadow:5px 5px 0 var(--k-red);text-transform:uppercase}
+.km-label{display:inline-block;font-family:KmMono;font-size:12px;letter-spacing:.06em;background:var(--k-navy);color:var(--k-yel);padding:6px 10px;transform:rotate(-2deg)}
+.km-title{font-family:KmMono;font-weight:400;font-size:clamp(38px,11vw,64px);line-height:1.08;margin:44px 0 0;color:#fff;-webkit-text-stroke:2.5px #111;paint-order:stroke fill;text-shadow:5px 5px 0 var(--k-blue);text-transform:uppercase}
 .km-title.sm{font-size:clamp(28px,8vw,46px)}
-.km-burst{position:absolute;top:12px;right:10px;width:112px;height:112px;background:var(--k-red);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-family:KmMono;font-size:9.5px;line-height:1.2;transform:rotate(12deg);clip-path:polygon(50% 0,61% 17%,79% 7%,78% 27%,98% 27%,86% 43%,100% 57%,81% 64%,88% 83%,68% 80%,61% 100%,50% 85%,39% 100%,32% 80%,12% 83%,19% 64%,0 57%,14% 43%,2% 27%,22% 27%,21% 7%,39% 17%)}
+.km-burst{position:absolute;top:12px;right:10px;width:112px;height:112px;background:var(--k-blue);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-family:KmMono;font-size:9.5px;line-height:1.2;transform:rotate(12deg);clip-path:polygon(50% 0,61% 17%,79% 7%,78% 27%,98% 27%,86% 43%,100% 57%,81% 64%,88% 83%,68% 80%,61% 100%,50% 85%,39% 100%,32% 80%,12% 83%,19% 64%,0 57%,14% 43%,2% 27%,22% 27%,21% 7%,39% 17%)}
 .km-bubble{position:relative;background:#fff;border:3px solid #111;border-radius:22px;padding:16px 18px;margin-top:24px;font-size:16.5px;line-height:1.5;font-weight:500;box-shadow:5px 5px 0 #111}
 .km-bubble:after{content:"";position:absolute;left:34px;bottom:-19px;width:26px;height:20px;background:#fff;border-left:3px solid #111;border-bottom:3px solid #111;transform:skewX(-35deg)}
 .km-by{margin:26px 0 0;font-size:13px;font-weight:700;color:#111}
@@ -30,7 +30,7 @@ main.km{background:var(--k-paper);color:var(--k-ink);font-family:KmSans,Arial,sa
 .km-meta{display:block;padding:14px 16px 16px}
 .km-t{display:block;font-weight:900;font-size:21px;line-height:1.2}
 .km-d{display:block;font-size:14.5px;line-height:1.45;margin-top:6px;font-weight:500}
-.km-go{display:inline-block;margin-top:12px;background:var(--k-yel);border:3px solid #111;padding:7px 14px;font-weight:900;font-size:14px;box-shadow:3px 3px 0 #111}
+.km-go{display:inline-block;margin-top:12px;background:var(--k-blue);color:#fff;border:3px solid #111;padding:7px 14px;font-weight:900;font-size:14px;box-shadow:3px 3px 0 #111}
 .km-soon{display:flex;gap:14px;align-items:center;background:#fff;border:3px dashed #111;padding:14px;font-weight:700;font-size:14.5px}
 .km-soon b{flex:none;width:58px;height:58px;display:flex;align-items:center;justify-content:center;font-family:KmMono;font-size:12px;background:var(--k-pink);border:3px solid #111}
 .km-strip{display:flex;flex-direction:column;gap:14px;padding:24px 16px 0}
@@ -38,21 +38,41 @@ main.km{background:var(--k-paper);color:var(--k-ink);font-family:KmSans,Arial,sa
 .km-page span{font-family:KmMono;font-size:22px}
 .km-page small{font-size:12.5px;font-weight:700}
 .km-page img{width:100%;height:100%;object-fit:cover;display:block}
-.km-razbir{margin:30px 16px 0;padding:22px 16px 18px;border:4px solid #111;background-color:var(--k-pink);background-image:radial-gradient(#F25C9B 22%,transparent 23%);background-size:12px 12px;box-shadow:7px 7px 0 #111}
+.km-razbir{margin:30px 16px 0;padding:22px 16px 18px;border:4px solid #111;background-color:#9FC2FF;background-image:radial-gradient(#7EA9F5 22%,transparent 23%);background-size:12px 12px;box-shadow:7px 7px 0 #111}
 .km-razbir .km-label{background:#fff;color:#111;border:3px solid #111}
 .km-razbir h2{font-family:KmMono;font-weight:400;font-size:clamp(22px,6vw,30px);line-height:1.1;margin:14px 0 6px;color:#fff;-webkit-text-stroke:2px #111;paint-order:stroke fill;text-transform:uppercase}
 .km-r{position:relative;background:#fff;border:3px solid #111;border-radius:20px;padding:12px 14px;margin-top:22px}
 .km-r:after{content:"";position:absolute;left:28px;bottom:-16px;width:20px;height:16px;background:#fff;border-left:3px solid #111;border-bottom:3px solid #111;transform:skewX(-35deg)}
 .km-r:nth-of-type(even):after{left:auto;right:28px;transform:skewX(35deg);border-left:0;border-right:3px solid #111}
-.km-r b{display:block;font-weight:900;font-size:13px;text-transform:uppercase;color:var(--k-red);margin-bottom:3px}
+.km-r b{display:block;font-weight:900;font-size:13px;text-transform:uppercase;color:var(--k-blue);margin-bottom:3px}
 .km-r p{margin:0;font-size:15.5px;line-height:1.5;font-weight:500}
 .km-razbir .km-by{margin-top:26px;background:#fff;border:3px solid #111;padding:8px 10px;font-size:12.5px}
-.km-cta{margin:30px 16px 0;background:#111;color:#fff;border:4px solid #111;padding:26px 18px;text-align:center;box-shadow:7px 7px 0 var(--k-cyan)}
+.km-cta{margin:30px 16px 0;background:var(--k-navy);color:#fff;border:4px solid #111;padding:26px 18px;text-align:center;box-shadow:7px 7px 0 var(--k-blue)}
 .km-cta h2{font-family:KmMono;font-weight:400;font-size:22px;line-height:1.15;color:var(--k-yel);margin:0 0 10px;text-transform:uppercase}
 .km-cta p{font-size:15px;line-height:1.5;color:#eee;margin:0 0 18px}
-.km-btn{display:block;background:var(--k-yel);color:#111;border:3px solid #fff;font-weight:900;font-size:16px;padding:15px 18px;box-shadow:4px 4px 0 var(--k-red);text-decoration:none}
-.km-ig{display:inline-block;margin-top:16px;font-size:13.5px;font-weight:700;color:var(--k-cyan);text-decoration:underline;text-underline-offset:3px}
+.km-btn{display:block;background:var(--k-yel);color:#111;border:3px solid #fff;font-weight:900;font-size:16px;padding:15px 18px;box-shadow:4px 4px 0 var(--k-blue);text-decoration:none}
+.km-ig{display:inline-block;margin-top:16px;font-size:13.5px;font-weight:700;color:#9FC2FF;text-decoration:underline;text-underline-offset:3px}
 .km-pn{display:flex;justify-content:space-between;align-items:center;margin:26px 16px 0;font-weight:900;font-size:14px}
 .km-pn a{color:#111;background:#fff;border:3px solid #111;padding:6px 12px;box-shadow:3px 3px 0 #111}
 .km-off{color:#b7ad97}
 .km-body .v2-foot{background:#111}
+
+/* Архів по місяцях: вертикальні смужки-кадри */
+.km-strip3{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;border:4px solid #111;box-shadow:7px 7px 0 #111;background:#fff}
+.km-pan{flex:0 0 33.333%;scroll-snap-align:start;display:flex;flex-direction:column;border-right:4px solid #111;color:#111;text-decoration:none}
+.km-pan:last-child{border-right:0}
+.km-pcov{position:relative;height:240px;display:flex;align-items:center;justify-content:center;background-color:var(--k-blue);background-image:radial-gradient(#1D4FD0 22%,transparent 23%);background-size:11px 11px}
+.km-pan.off .km-pcov{background-color:#ECE8DF;background-image:radial-gradient(#D6D0C4 22%,transparent 23%)}
+.km-pcov .no{font-family:KmMono;font-size:30px;color:#fff;-webkit-text-stroke:2px #111;paint-order:stroke fill;text-shadow:3px 3px 0 var(--k-yel)}
+.km-pan.off .km-pcov .no{text-shadow:none}
+.km-pcap{border-top:4px solid #111;padding:8px;font-size:12px;font-weight:800;text-transform:uppercase}
+.km-strip3+.km-card{margin-top:18px;transform:none}
+.km-no{display:block;font-family:KmMono;font-size:11px;color:var(--k-blue);margin-bottom:6px}
+/* Тематична прикраса святкового випуску */
+.km-deco{position:absolute;top:8px;right:8px;width:56px;height:56px;background:center/contain no-repeat}
+.km-deco[data-deco=ny]{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%2227%22%20y%3D%2250%22%20width%3D%2210%22%20height%3D%2211%22%20fill%3D%22%238B5A2B%22/%3E%3Cpath%20d%3D%22M32%2014%2014%2036h8L10%2052h44L42%2036h8z%22%20fill%3D%22%232FA84F%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2244%22%20r%3D%223.5%22%20fill%3D%22%23FF3B4E%22/%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2242%22%20r%3D%223.5%22%20fill%3D%22%232F6BFF%22/%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2231%22%20r%3D%223%22%20fill%3D%22%23FFD23F%22/%3E%3Cpath%20d%3D%22M32%202l3.5%207%207.5%201-5.5%205%201.5%207.5L32%2019l-7%203.5%201.5-7.5-5.5-5%207.5-1z%22%20fill%3D%22%23FFD23F%22/%3E%3C/svg%3E")}
+.km-deco[data-deco=love]{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M24%2054S4%2041%204%2026c0-8%206-13%2012-13%204%200%207%202%208%206%201-4%204-6%208-6%206%200%2012%205%2012%2013%200%2015-20%2028-20%2028z%22%20fill%3D%22%23FF3B4E%22/%3E%3Cpath%20d%3D%22M48%2034s-12-8-12-17c0-5%203.5-8%207-8%202.5%200%204%201.3%205%203.5%201-2.2%202.5-3.5%205-3.5%203.5%200%207%203%207%208%200%209-12%2017-12%2017z%22%20fill%3D%22%23FF7EB6%22/%3E%3C/svg%3E")}
+.km-deco[data-deco=flowers]{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20stroke%3D%22%23111%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M22%2034v26M44%2030v30%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M22%2048c-6-1-9-5-9-9%205%200%209%203%209%209zM44%2046c6-1%209-5%209-9-5%200-9%203-9%209z%22%20fill%3D%22%232FA84F%22/%3E%3Cg%20fill%3D%22%23FF7EB6%22%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2216%22%20r%3D%226%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%226%22/%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2232%22%20r%3D%226%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2224%22%20r%3D%226%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2224%22%20r%3D%225%22%20fill%3D%22%23FFD23F%22/%3E%3Cg%20fill%3D%22%239FC2FF%22%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2214%22%20r%3D%225.5%22/%3E%3Ccircle%20cx%3D%2253%22%20cy%3D%2221%22%20r%3D%225.5%22/%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2228%22%20r%3D%225.5%22/%3E%3Ccircle%20cx%3D%2235%22%20cy%3D%2221%22%20r%3D%225.5%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2221%22%20r%3D%224.5%22%20fill%3D%22%23FFD23F%22/%3E%3C/svg%3E")}
+.km-deco-hero{top:auto;bottom:14px;right:14px;width:84px;height:84px}
+/* Плашка: розбір ще в доопрацюванні */
+.km-wip{display:inline-block;margin:12px 0 0 8px;background:var(--k-yel);color:#111;border:3px dashed #111;padding:5px 10px;font-weight:900;font-size:13px;transform:rotate(2deg)}
