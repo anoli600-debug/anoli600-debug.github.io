@@ -248,3 +248,6 @@ body{background:radial-gradient(ellipse 66% 54% at 84% 4%,#2a131d 0,transparent 
   .experience.result .result-z2 h1{width:85%;align-self:center;margin:0;padding:17px 14px;text-align:center;font-size:1.32rem;line-height:1.22}
   .experience.result .result-z2 .z2-gift{margin-top:auto;padding:48px 0 10svh}
 }
+
+/* 22.12: перший екран — питання з реклами. */
+.lite-hook{margin:28px 0 18px;color:#ddd0d6;font-size:1.05rem;line-height:1.4}.lite-hook b{display:block;color:#fff8f5;font-size:clamp(1.6rem,6.5vw,2.1rem);font-weight:800;line-height:1.25;margin-bottom:12px}.lite-hook b span{color:var(--red)}.lite-hook i{display:block;font-family:Georgia,serif;margin-bottom:8px}
