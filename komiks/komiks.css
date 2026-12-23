@@ -83,3 +83,14 @@ main.km{background:var(--k-paper);color:var(--k-ink);font-family:KmSans,Arial,sa
 .km-pcov-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .km-pcov-img .no{position:absolute;left:8px;bottom:8px;font-size:22px}
 .km-pcov-img .km-deco{z-index:1;top:auto;bottom:8px;right:6px;width:44px;height:44px}
+/* Відео-комікси */
+.km-vsub{margin:-6px 0 14px;font-size:14.5px;line-height:1.5;font-weight:500}
+.km-vrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 10px 14px 0}
+.km-vid{flex:0 0 72%;scroll-snap-align:start;margin:0;background:#fff;border:4px solid #111;box-shadow:6px 6px 0 #111}
+.km-vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#111;border-bottom:4px solid #111}
+.km-vid figcaption{display:block;padding:10px 12px 12px}
+.km-vid .km-t{font-size:17px}
+.km-vid .km-d{font-size:13.5px}
+.km-vsoon{flex:0 0 40%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;border:3px dashed #111;background:#fff;padding:12px;font-size:13px;font-weight:700}
+.km-vsoon b{width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-family:KmMono;font-size:22px;background:var(--k-yel);border:3px solid #111}
+.km-ig2{display:inline-block;margin-top:6px;font-weight:800;font-size:14px;color:var(--k-blue);text-decoration:underline;text-underline-offset:3px}
