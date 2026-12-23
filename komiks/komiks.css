@@ -52,8 +52,9 @@ main.km{background:var(--k-paper);color:var(--k-ink);font-family:KmSans,Arial,sa
 .km-cta p{font-size:15px;line-height:1.5;color:#eee;margin:0 0 18px}
 .km-btn{display:block;background:var(--k-yel);color:#111;border:3px solid #fff;font-weight:900;font-size:16px;padding:15px 18px;box-shadow:4px 4px 0 var(--k-blue);text-decoration:none}
 .km-ig{display:inline-block;margin-top:16px;font-size:13.5px;font-weight:700;color:#9FC2FF;text-decoration:underline;text-underline-offset:3px}
-.km-pn{display:flex;justify-content:space-between;align-items:center;margin:26px 16px 0;font-weight:900;font-size:14px}
-.km-pn a{color:#111;background:#fff;border:3px solid #111;padding:6px 12px;box-shadow:3px 3px 0 #111}
+.km-pn{display:flex;flex-wrap:wrap;gap:10px 8px;justify-content:space-between;align-items:center;margin:26px 16px 0;font-weight:900;font-size:13px}
+.km-pn a{white-space:nowrap}.km-pn .km-off{display:none}
+.km-pn a{color:#111;background:#fff;border:3px solid #111;padding:6px 10px;box-shadow:3px 3px 0 #111}
 .km-off{color:#b7ad97}
 .km-body .v2-foot{background:#111}
 
@@ -94,3 +95,4 @@ main.km{background:var(--k-paper);color:var(--k-ink);font-family:KmSans,Arial,sa
 .km-vsoon{flex:0 0 40%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;border:3px dashed #111;background:#fff;padding:12px;font-size:13px;font-weight:700}
 .km-vsoon b{width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-family:KmMono;font-size:22px;background:var(--k-yel);border:3px solid #111}
 .km-ig2{display:inline-block;margin-top:6px;font-weight:800;font-size:14px;color:var(--k-blue);text-decoration:underline;text-underline-offset:3px}
+.km-card+.km-card{margin-top:24px}
