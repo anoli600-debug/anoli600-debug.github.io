@@ -167,3 +167,17 @@ html body .zbleed:after{height:46%;background:linear-gradient(rgba(38,55,78,0) 0
  html body .zbleed img{transform:scale(1.1);transform-origin:78% 22%}
  html body .zbleed:after{width:30%;background:linear-gradient(90deg,var(--zd) 0%,rgba(38,55,78,.92) 22%,rgba(38,55,78,.5) 60%,rgba(38,55,78,0) 100%)}
 }
+/* computer: only a narrow strip at the photo's edge fades into the navy (her pick «Узкая тень», 24 Dec) */
+@media (min-width:900px){html body .zbleed:after{width:10%;background:linear-gradient(90deg,var(--zd) 0%,rgba(38,55,78,.55) 45%,rgba(38,55,78,0) 100%)}}
+/* tablets and narrow laptops */
+@media (min-width:600px) and (max-width:899px){html body .zbleed img{max-height:72vh;object-position:50% 12%}}
+@media (min-width:900px){html body .zbleed img{object-position:56% 20%;transform-origin:62% 22%}}
+@media (min-width:900px) and (max-width:1149px){html body .znav{display:none}html body .zh .zlang{margin-left:auto}}
+/* tall screens (tablet held upright): photo on top, text below, as on the phone */
+@media (min-width:900px) and (max-aspect-ratio:1/1){
+ html body .zhero{display:block;min-height:0;padding-bottom:56px}
+ html body .zbleed{height:auto}
+ html body .zbleed img{height:auto;aspect-ratio:3/4;max-height:62vh;object-position:56% 12%;transform:none}
+ html body .zbleed:after{top:auto;bottom:0;left:0;right:0;width:auto;height:46%;background:linear-gradient(rgba(38,55,78,0) 0%,rgba(38,55,78,.55) 45%,var(--zd) 100%)}
+ html body .zin{padding:4px var(--zpad) 0}html body .zin2{padding:32px var(--zpad) 0}
+}
