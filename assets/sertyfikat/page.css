@@ -35,12 +35,13 @@ main.s{background:none;border-radius:0;overflow:visible;margin:0 8px;font-family
 /* дизайни */
 .b-des{background:#F9E3C5;--c:#7A4312}
 .des{display:grid;gap:12px}
-.des label{display:block;background:#fff;border-radius:20px;padding:8px;cursor:pointer;border:3px solid transparent;position:relative}
+.des label,.des .d{display:block;background:#fff;border-radius:20px;padding:8px;cursor:pointer;border:3px solid transparent;position:relative}
 .des img{display:block;width:100%;height:auto;border-radius:13px}
 .des input,.pick input{position:absolute;opacity:0;width:1px;height:1px}
 .des .nm{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 8px 6px;font-size:16.5px;font-weight:700}
 .des .st{font-size:14px;font-weight:700;padding:7px 14px;border-radius:30px;background:#F3E9DB;color:#5E3A17}
 .des .st:before{content:attr(data-off)}
+.des .d{cursor:default}
 .des label:has(input:checked){border-color:#7A4312}
 .des label:has(input:checked) .st{background:#7A4312;color:#fff}
 .des label:has(input:checked) .st:before{content:"✓ " attr(data-on)}
