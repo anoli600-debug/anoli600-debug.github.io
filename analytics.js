@@ -4,6 +4,10 @@
    Квиз: сам находит блок #experience и считает open, q1–q7, result, zoshyt, restart.
    Кнопки контактов: добавить кнопке или ссылке атрибут data-track="c_telegram" (любое имя c_...),
      либо вызвать из своего кода window.mzhTrack("c_telegram").
+   Кнопки «Записатися» считаются сами, помечать их не нужно: см. bookName ниже (события c_book_...).
+     Для них вместо номера сессии уходит новый случайный номер, чтобы нажатие нельзя было связать с шагами квиза.
+     Страницы тем и статьи считаются одной группой c_book_temy: по таблице не видно, с какой темой пришёл человек.
+     Ссылка на бот не меняется, метка страницы в бот не передаётся.
    Имя события: c_ + латиница/цифры/подчёркивание, до 30 знаков. Каждое событие пишется
      отдельной строкой в лист «События», один раз за сессию браузера.
    Отправляется только имя шага, случайный номер сессии, источник и кампания (utm).
@@ -36,7 +40,8 @@
     if (!QUIZ.test(ev) && !CONTACT.test(ev)) return;
     if (sent[ev]) return;
     sent[ev] = 1; store(SENT, JSON.stringify(sent));
-    var body = JSON.stringify({ sid: sid, ev: ev, src: src, camp: camp });
+    var id = /^c_book_/.test(ev) ? "b" + Math.random().toString(36).slice(2, 12) : sid;
+    var body = JSON.stringify({ sid: id, ev: ev, src: src, camp: ev === "c_book_temy" ? "" : camp }); // название рекламы могло бы выдать тему
     try {
       if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([body], { type: "text/plain" }))) return;
     } catch (e) {}
@@ -49,6 +54,29 @@
     var el = e.target && e.target.closest && e.target.closest("[data-track]");
     if (el) window.mzhTrack(el.getAttribute("data-track"));
   }, true);
+
+  // Кнопки «Записатися»: ссылка на бот записи, а на страницах тем переход к контактам на главной.
+  // Имя события = раздел сайта. Всё, чего нет в списке, попадает в общую группу «темы и статьи».
+  function bookName(a) {
+    var href = a.getAttribute("href") || "", p = location.pathname.replace(/^\/ru(?=\/|$)/, "").replace(/(\/index)?\.html$/, "").replace(/\/+$/, "");
+    var bot = /^https:\/\/t\.me\/ilona_psychology_reminders_bot\?start=site$/.test(href);
+    var toContacts = /^\/(ru\/?)?#contact$/.test(href) && a.classList.contains("button-primary");
+    if (!bot && !toContacts) return "";
+    if (p === "" || p === "/index") return bot ? "c_book_home" : "";
+    if (p.indexOf("/education") === 0) return "";
+    if (p === "/first-consultation") return "c_book_persha";
+    if (p === "/psykholoh-dlia-ukraintsiv-za-kordonom") return "c_book_abroad";
+    if (p === "/korysne") return "c_book_korysne";
+    if (p.indexOf("/komiks") === 0) return "c_book_komiks";
+    return "c_book_temy";
+  }
+  function onBook(e) {
+    if (e.type === "auxclick" && e.button !== 1) return;
+    var a = e.target && e.target.closest && e.target.closest("a[href]"), n = a && bookName(a);
+    if (n) send(n);
+  }
+  document.addEventListener("click", onBook, true);
+  document.addEventListener("auxclick", onBook, true);
 
   // Квиз: только там, где есть блок #experience.
   var root = document.getElementById("experience");
