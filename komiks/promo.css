@@ -8,3 +8,13 @@
 .km-promo .b{display:inline-block;margin-top:14px;background:#2F6BFF;color:#fff;border:3px solid #111;padding:10px 16px;font-weight:800;font-size:14px;box-shadow:4px 4px 0 #111}
 .km-promo .s{position:absolute;top:16px;right:12px;width:74px;height:74px;background:#2F6BFF;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-family:KmMono;font-size:10px;line-height:1.1;transform:rotate(12deg);clip-path:polygon(50% 0,61% 17%,79% 7%,78% 27%,98% 27%,86% 43%,100% 57%,81% 64%,88% 83%,68% 80%,61% 100%,50% 85%,39% 100%,32% 80%,12% 83%,19% 64%,0 57%,14% 43%,2% 27%,22% 27%,21% 7%,39% 17%)}
 .km-new{display:inline-block;vertical-align:middle;margin-left:8px;font-family:KmMono;font-style:normal;font-size:10px;letter-spacing:0;background:#FFD23F;color:#111;padding:3px 7px;transform:rotate(-3deg);border:2px solid #111}
+
+/* Пункт «Комікс» у меню: жовте слово в хмаринці з блакитною рамкою (вибір Ілони, 27.12.2026) */
+.znav a[href$="/komiks/"],.mlist a[href$="/komiks/"] b{font-family:KmMono;font-weight:400;text-transform:uppercase;letter-spacing:0;color:#FFD23F;white-space:nowrap}
+.znav a[href$="/komiks/"]{position:relative;font-size:12.5px;line-height:16px;padding:6px 11px;margin:-8px 0;background:#111;border:2px solid #4C98FF;border-radius:14px;transform:rotate(-3deg)}
+.znav a[href$="/komiks/"]:hover{color:#FFE48A}
+.znav a[href$="/komiks/"]:after,.mlist a[href$="/komiks/"] b:after{content:"";position:absolute;width:14px;height:11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 11'%3E%3Cpath d='M0 0H14V1L2 10 4 1H0Z' fill='%234C98FF'/%3E%3Cpath d='M5.6 0H11L4.6 6.4Z' fill='%23111'/%3E%3C/svg%3E") center/contain no-repeat}
+.znav a[href$="/komiks/"]:after{left:14px;bottom:-11px}
+.mlist a[href$="/komiks/"] b{position:relative;display:table;font-size:20px;line-height:24px;padding:7px 14px;margin:-2px 0 12px;background:#111;border:3px solid #4C98FF;border-radius:20px;transform:rotate(-2deg);transform-origin:0 50%}
+.mlist a[href$="/komiks/"] b:after{left:22px;bottom:-14px;width:18px;height:14px}
+.mlist .km-new{line-height:14px;position:absolute;left:100%;top:6px;margin-left:12px;background:#fff;color:#111}
