@@ -24,6 +24,7 @@ main.s{background:none;border-radius:0;overflow:visible;margin:0 8px;font-family
 .b-hero .txt{color:#D6DEEA;margin-top:14px}
 .b-hero .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:22px;font-size:15.5px;color:#D6DEEA}
 .b-hero .price b{font:400 34px/1.1 Play,serif;color:#fff;white-space:nowrap}
+.b-hero .till{margin-top:10px;font-size:16.5px;line-height:1.4;color:#FFE3B0}.b-hero .till b{font-weight:700;white-space:nowrap}
 .b-hero .btn{margin-top:12px}.b-hero .price+.btn{margin-top:20px}
 /* що всередині */
 .b-in{background:#CDE5DB;--c:#265D49}
