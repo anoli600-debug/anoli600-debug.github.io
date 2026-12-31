@@ -84,6 +84,7 @@ main.km{background:var(--k-paper);color:var(--k-ink);font-family:KmSans,Arial,sa
 .km-page-img{background:#fff;overflow:hidden}
 .km-pcov-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .km-pcov-img .no{position:absolute;left:8px;bottom:8px;font-size:22px}
+.km-pcov-img .no.no-up{bottom:34px}
 .km-pcov-img .km-deco{z-index:1;top:auto;bottom:8px;right:6px;width:44px;height:44px}
 /* Відео-комікси */
 .km-vsub{margin:-6px 0 14px;font-size:14.5px;line-height:1.5;font-weight:500}
