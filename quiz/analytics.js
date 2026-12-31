@@ -59,7 +59,7 @@
     if (cls.indexOf(" question ") > -1) {
       var pos = document.getElementById("position");
       var m = pos && pos.textContent.match(/(\d+)\s*з\s*(\d+)/);
-      if (m) send("q" + m[1]);
+      if (m && m[1] !== "1") send("q" + m[1]);
     } else if (cls.indexOf(" result ") > -1) {
       send("result");
     }
@@ -72,5 +72,9 @@
     if (a) send("zoshyt");
     var r = e.target.closest && e.target.closest('[data-action="restart"]');
     if (r) send("restart");
+    // 31.12: тест відкривається одразу з ситуації 1, тому q1 = перша обрана відповідь.
+    var c = e.target.closest && e.target.closest("[data-choice]");
+    var pos = document.getElementById("position");
+    if (c && pos && /^\D*1\s*з/.test(pos.textContent)) send("q1");
   }, true);
 })();

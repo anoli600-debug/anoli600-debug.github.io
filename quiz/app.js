@@ -1,5 +1,5 @@
 const root=document.querySelector("#experience");
-let screen="hero",step=0;
+let screen="question",step=0;
 const selected=Array(QUIZ.length).fill(null);
 const drawings={
   bubbles:'<rect x="54" y="39" width="128" height="72" rx="22" class="soft curve"/><path d="m87 110-13 13 6-22" class="soft curve"/><circle cx="91" cy="76" r="4" class="ink"/><circle cx="112" cy="76" r="4" class="ink"/><circle cx="133" cy="76" r="4" class="ink"/><rect x="132" y="103" width="131" height="68" rx="25" class="light curve"/><path d="m231 169 14 13-4-21" class="light curve"/><path d="M184 129q2-19 18-15 12 4 10 13-1 8-12 13-5 3-5 8m0 10h.1" class="curve" stroke-width="3"/>',
@@ -53,6 +53,7 @@ function photoFor(question){
   return figure;
 }
 function render(focus=true){
+  const strip=document.getElementById("quiz-strip");if(strip)strip.hidden=!(screen==="question"&&step===0);
   root.replaceChildren();root.className="experience "+screen;
   if(screen==="hero"){
     root.append(document.querySelector("#hero").content.cloneNode(true));
@@ -68,10 +69,11 @@ function render(focus=true){
       const dot=document.createElement("span");dot.className="dot";dot.setAttribute("aria-hidden","true");b.append(dot,document.createTextNode(line));section.querySelector(".answers").append(b);
     }
     section.querySelector('[data-action="next"]').textContent=step===QUIZ.length-1?"Мій результат":"Далі";
+    if(step===0)section.querySelector('[data-action="back"]').style.visibility="hidden";
     root.append(photoFor(q),section);updateChoices();
   }else{
     const x=RESULTS[resultKey(selected)],section=document.createElement("section");section.className="result-copy";
-    section.innerHTML='<div class="result-lite result-z2"><p class="z2-eyebrow">Твій результат</p><h1 tabindex="-1"></h1><div class="z2-gift"><p class="z2-title"><span aria-hidden="true">📗</span> Зошит «Межі» у подарунок</p><a class="primary z2-btn" href="https://t.me/ilona_psychology_reminders_bot?start=zoshyt" target="_blank" rel="noopener noreferrer" data-track="c_quiz_zoshyt">Отримати в Telegram</a><a class="z2-book" href="https://t.me/ilona_psychology_reminders_bot?start=site" target="_blank" rel="noopener noreferrer" data-track="c_quiz_consult">Записатися зі знижкою −27%</a></div></div>';
+    section.innerHTML='<div class="result-lite result-z2"><p class="z2-eyebrow">Твій результат</p><h1 tabindex="-1"></h1><div class="z2-gift"><p class="z2-title"><span aria-hidden="true">📗</span> Зошит «Межі» у подарунок</p><a class="primary z2-btn" href="https://t.me/ilona_psychology_reminders_bot?start=zoshyt" target="_blank" rel="noopener noreferrer" data-track="c_quiz_zoshyt">Отримати в Telegram</a><a class="z2-book" href="https://t.me/ilona_psychology_reminders_bot?start=zoshyt27" target="_blank" rel="noopener noreferrer" data-track="c_quiz_consult">Записатися зі знижкою −27%</a></div></div>';
     section.querySelector("h1").textContent=x.title;
     root.append(section,art("result","ОДНА ФРАЗА ДЛЯ СЕБЕ"));fitResult();
   }
@@ -88,7 +90,7 @@ root.addEventListener("click",e=>{
  if(action==="start"){screen="question";step=0;}
  else if(action==="back"){if(step===0){screen="hero";}else step--;}
  else if(action==="next"&&selected[step]!==null){if(step===QUIZ.length-1)screen="result";else step++;}
- else if(action==="restart"){selected.fill(null);screen="hero";step=0;}
+ else if(action==="restart"){selected.fill(null);screen="question";step=0;}
  else return;
  render();
 });
